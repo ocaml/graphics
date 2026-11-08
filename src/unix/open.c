@@ -364,6 +364,8 @@ value caml_gr_sigio_handler(void)
     while (XPending(caml_gr_display)) {
       XNextEvent(caml_gr_display, &grevent);
       caml_gr_handle_event(&grevent);
+      /* Stop if the display was closed (#54) */
+      if (!caml_gr_initialized) break;
     }
   }
 #ifdef USE_ALARM
